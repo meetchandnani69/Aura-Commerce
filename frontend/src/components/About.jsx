@@ -1,0 +1,78 @@
+import React, { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const About = () => {
+  const aboutRef = useRef(null);
+  const imageRef = useRef(null);
+  const contentRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        imageRef.current,
+        { opacity: 0, x: -50 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 1,
+          scrollTrigger: {
+            trigger: aboutRef.current,
+            start: 'top 80%',
+            end: 'top 50%',
+            scrub: 1,
+          },
+        }
+      );
+      gsap.fromTo(
+        contentRef.current,
+        { opacity: 0, x: 50 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 1,
+          scrollTrigger: {
+            trigger: aboutRef.current,
+            start: 'top 80%',
+            end: 'top 50%',
+            scrub: 1,
+          },
+        }
+      );
+    }, aboutRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={aboutRef} className="about-section" id="about">
+      <div className="about-container">
+        <div ref={imageRef} className="about-image">
+          <div className="founder-image-placeholder">
+            <div className="founder-glow"></div>
+            <span className="founder-initials">AC</span>
+          </div>
+        </div>
+        <div ref={contentRef} className="about-content">
+          <h2 className="section-title">Meet the Founder</h2>
+          <p className="about-text">
+            Hi, I'm the founder of <span className="highlight">Aura Commerce</span> — a digital agency built on the belief that every business deserves a powerful online presence.
+          </p>
+          <p className="about-text">
+            I'm passionate about blending <span className="highlight">AI automation</span>, cutting-edge web design, and performance marketing to help businesses grow faster and smarter.
+          </p>
+          <p className="about-text">
+            My mission is simple: empower businesses with the tools, strategies, and automation they need to scale effortlessly in the digital world.
+          </p>
+          <p className="about-text">
+            Whether it's building stunning websites, running high-converting ad campaigns, or deploying AI agents for customer support — I'm here to make it happen.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
