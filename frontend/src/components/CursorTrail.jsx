@@ -7,6 +7,12 @@ const CursorTrail = () => {
   const animationRef = useRef(null);
 
   useEffect(() => {
+    // Disable cursor trail on mobile/tablet devices
+    const isMobile = window.innerWidth <= 1024;
+    if (isMobile) {
+      return; // Don't initialize trail on mobile
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
