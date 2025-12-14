@@ -39,18 +39,23 @@ const Footer = () => {
           <div className="footer-section">
             <h4 className="footer-title">Connect</h4>
             <div className="social-icons">
-              <a href="#" className="social-icon cursor-hover-link"><Facebook size={20} /></a>
-              <a href="#" className="social-icon cursor-hover-link"><Instagram size={20} /></a>
-              <a href="#" className="social-icon cursor-hover-link"><Twitter size={20} /></a>
-              <a href="#" className="social-icon cursor-hover-link"><Linkedin size={20} /></a>
-              <a href="#" className="social-icon cursor-hover-link"><Mail size={20} /></a>
+              <a href="https://facebook.com/auracommerce" target="_blank" rel="noopener noreferrer" className="social-icon cursor-hover-link"><Facebook size={20} /></a>
+              <a href="https://instagram.com/auracommerce" target="_blank" rel="noopener noreferrer" className="social-icon cursor-hover-link"><Instagram size={20} /></a>
+              <a href="https://twitter.com/auracommerce" target="_blank" rel="noopener noreferrer" className="social-icon cursor-hover-link"><Twitter size={20} /></a>
+              <a href="https://linkedin.com/company/auracommerce" target="_blank" rel="noopener noreferrer" className="social-icon cursor-hover-link"><Linkedin size={20} /></a>
+              <a href="mailto:officeofaura@gmail.com" className="social-icon cursor-hover-link"><Mail size={20} /></a>
             </div>
+            <p className="footer-website">
+              <a href="https://auracommerce.in" target="_blank" rel="noopener noreferrer" className="cursor-hover-link">
+                www.auracommerce.in
+              </a>
+            </p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p>&copy; 2025 Aura Commerce. All rights reserved.</p>
-          <p>Designed with passion for digital excellence.</p>
+          <p>Visit us at <a href="https://auracommerce.in" target="_blank" rel="noopener noreferrer" className="cursor-hover-link">auracommerce.in</a></p>
         </div>
       </div>
     </footer>
