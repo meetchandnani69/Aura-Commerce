@@ -31,45 +31,52 @@ body {
   position: relative;
 }
 
-/* Custom Cursor */
+/* Custom Cursor - Optimized for Performance */
 .custom-cursor-dot {
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
   background: var(--accent-purple);
   border-radius: 50%;
   position: fixed;
   pointer-events: none;
   z-index: 10000;
   transform: translate(-50%, -50%);
-  transition: width 0.2s ease, height 0.2s ease;
+  will-change: transform;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .custom-cursor-circle {
-  width: 40px;
-  height: 40px;
+  width: 50px;
+  height: 50px;
   border: 2px solid var(--accent-blue);
   border-radius: 50%;
   position: fixed;
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  transition: all 0.15s ease;
+  will-change: transform;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .custom-cursor-circle.cursor-hovering {
-  width: 80px;
-  height: 80px;
-  background: rgba(139, 92, 246, 0.1);
+  width: 90px;
+  height: 90px;
+  background: rgba(139, 92, 246, 0.15);
   border-color: var(--accent-purple);
+  border-width: 3px;
 }
 
 .cursor-text {
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 /* Header */
