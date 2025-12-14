@@ -1,56 +1,110 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const CustomCursor = () => {
-  const dotRef = useRef(null);
-  const circleRef = useRef(null);
-  const [isHovering, setIsHovering] = useState(false);
-  const [cursorText, setCursorText] = useState('');
+  const cursorDotRef = useRef(null);
+  const cursorOutlineRef = useRef(null);
+  const [cursorState, setCursorState] = useState({
+    hovering: false,
+    type: 'default',
+    text: ''
+  });
   
-  // Use refs for smooth animation without re-renders
-  const positionRef = useRef({ x: 0, y: 0 });
+  // Position tracking with smooth interpolation
+  const mousePos = useRef({ x: 0, y: 0 });
+  const cursorPos = useRef({ x: 0, y: 0 });
+  const cursorDotPos = useRef({ x: 0, y: 0 });
   const requestRef = useRef(null);
 
   useEffect(() => {
-    const moveCursor = (e) => {
-      positionRef.current = { x: e.clientX, y: e.clientY };
+    let targetElement = null;
+
+    // Handle mouse move
+    const handleMouseMove = (e) => {
+      mousePos.current = { x: e.clientX, y: e.clientY };
       
-      // Cancel previous animation frame
-      if (requestRef.current) {
-        cancelAnimationFrame(requestRef.current);
-      }
-      
-      // Use requestAnimationFrame for smooth 60fps animation
-      requestRef.current = requestAnimationFrame(() => {
-        if (dotRef.current && circleRef.current) {
-          const { x, y } = positionRef.current;
-          dotRef.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-          circleRef.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      // Check for magnetic elements
+      const magneticElements = document.querySelectorAll('.cursor-hover-cta, .cursor-hover-service, .cursor-hover-link');
+      let isMagnetic = false;
+
+      magneticElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const distance = Math.hypot(
+          e.clientX - (rect.left + rect.width / 2),
+          e.clientY - (rect.top + rect.height / 2)
+        );
+
+        if (distance < 100) {
+          isMagnetic = true;
+          targetElement = el;
+          const magnetStrength = Math.max(0, 1 - distance / 100);
+          mousePos.current = {
+            x: e.clientX + (rect.left + rect.width / 2 - e.clientX) * magnetStrength * 0.3,
+            y: e.clientY + (rect.top + rect.height / 2 - e.clientY) * magnetStrength * 0.3
+          };
         }
       });
-    };
 
-    const handleMouseOver = (e) => {
-      if (e.target.closest('.cursor-hover-cta')) {
-        setIsHovering(true);
-        setCursorText('Click');
-      } else if (e.target.closest('.cursor-hover-service')) {
-        setIsHovering(true);
-        setCursorText('View');
-      } else if (e.target.closest('.cursor-hover-link')) {
-        setIsHovering(true);
-        setCursorText('');
-      } else {
-        setIsHovering(false);
-        setCursorText('');
+      if (!isMagnetic) {
+        targetElement = null;
       }
     };
 
-    window.addEventListener('mousemove', moveCursor, { passive: true });
-    document.addEventListener('mouseover', handleMouseOver, { passive: true });
+    // Handle hover states
+    const handleMouseEnter = (e) => {
+      if (e.target.closest('.cursor-hover-cta')) {
+        setCursorState({ hovering: true, type: 'cta', text: 'CLICK' });
+      } else if (e.target.closest('.cursor-hover-service')) {
+        setCursorState({ hovering: true, type: 'service', text: 'VIEW' });
+      } else if (e.target.closest('.cursor-hover-link')) {
+        setCursorState({ hovering: true, type: 'link', text: '' });
+      } else if (e.target.closest('a, button')) {
+        setCursorState({ hovering: true, type: 'button', text: '' });
+      }
+    };
+
+    const handleMouseLeave = () => {
+      setCursorState({ hovering: false, type: 'default', text: '' });
+    };
+
+    // Smooth animation loop with spring physics
+    const animate = () => {
+      // Smooth interpolation for outline (slower, trailing effect)
+      const ease = 0.15;
+      cursorPos.current.x += (mousePos.current.x - cursorPos.current.x) * ease;
+      cursorPos.current.y += (mousePos.current.y - cursorPos.current.y) * ease;
+
+      // Faster interpolation for dot (more responsive)
+      const dotEase = 0.4;
+      cursorDotPos.current.x += (mousePos.current.x - cursorDotPos.current.x) * dotEase;
+      cursorDotPos.current.y += (mousePos.current.y - cursorDotPos.current.y) * dotEase;
+
+      // Apply transforms
+      if (cursorOutlineRef.current) {
+        cursorOutlineRef.current.style.transform = 
+          `translate3d(${cursorPos.current.x}px, ${cursorPos.current.y}px, 0) translate(-50%, -50%)`;
+      }
+
+      if (cursorDotRef.current) {
+        cursorDotRef.current.style.transform = 
+          `translate3d(${cursorDotPos.current.x}px, ${cursorDotPos.current.y}px, 0) translate(-50%, -50%)`;
+      }
+
+      requestRef.current = requestAnimationFrame(animate);
+    };
+
+    // Event listeners
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseenter', handleMouseEnter, true);
+    document.addEventListener('mouseleave', handleMouseLeave, true);
+
+    // Start animation loop
+    requestRef.current = requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener('mousemove', moveCursor);
-      document.removeEventListener('mouseover', handleMouseOver);
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseenter', handleMouseEnter, true);
+      document.removeEventListener('mouseleave', handleMouseLeave, true);
+      
       if (requestRef.current) {
         cancelAnimationFrame(requestRef.current);
       }
@@ -59,23 +113,20 @@ const CustomCursor = () => {
 
   return (
     <>
+      {/* Inner Dot - Fast, responsive */}
       <div
-        ref={dotRef}
-        className="custom-cursor-dot"
-        style={{
-          left: 0,
-          top: 0,
-        }}
+        ref={cursorDotRef}
+        className={`cursor-dot ${cursorState.hovering ? 'cursor-dot-active' : ''} cursor-dot-${cursorState.type}`}
       />
+      
+      {/* Outer Ring - Slow, trailing */}
       <div
-        ref={circleRef}
-        className={`custom-cursor-circle ${isHovering ? 'cursor-hovering' : ''}`}
-        style={{
-          left: 0,
-          top: 0,
-        }}
+        ref={cursorOutlineRef}
+        className={`cursor-outline ${cursorState.hovering ? 'cursor-outline-active' : ''} cursor-outline-${cursorState.type}`}
       >
-        {cursorText && <span className="cursor-text">{cursorText}</span>}
+        {cursorState.text && (
+          <span className="cursor-label">{cursorState.text}</span>
+        )}
       </div>
     </>
   );
