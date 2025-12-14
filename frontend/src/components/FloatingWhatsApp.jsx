@@ -1,5 +1,4 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
 
 const FloatingWhatsApp = () => {
   const handleWhatsAppClick = () => {
@@ -14,7 +13,11 @@ const FloatingWhatsApp = () => {
   return (
     <div className="floating-whatsapp" onClick={handleWhatsAppClick}>
       <div className="floating-whatsapp-pulse"></div>
-      <MessageCircle size={28} strokeWidth={2} />
+      <img 
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+        alt="WhatsApp" 
+        className="whatsapp-logo"
+      />
     </div>
   );
 };
