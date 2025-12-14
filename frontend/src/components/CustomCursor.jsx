@@ -16,6 +16,11 @@ const CustomCursor = () => {
   const requestRef = useRef(null);
 
   useEffect(() => {
+    // Disable custom cursor on mobile/tablet devices
+    const isMobile = window.innerWidth <= 1024;
+    if (isMobile) {
+      return; // Don't initialize cursor on mobile
+    }
     let targetElement = null;
 
     // Handle mouse move
