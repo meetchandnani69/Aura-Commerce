@@ -50,9 +50,13 @@ const About = () => {
     <section ref={aboutRef} className="about-section" id="about">
       <div className="about-container">
         <div ref={imageRef} className="about-image">
-          <div className="founder-image-placeholder">
+          <div className="founder-image-container">
             <div className="founder-glow"></div>
-            <span className="founder-initials">AC</span>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_aura-agency/artifacts/ymvcb0ik_IMG_5252.HEIC"
+              alt="Founder of Aura Commerce"
+              className="founder-photo"
+            />
           </div>
         </div>
         <div ref={contentRef} className="about-content">
