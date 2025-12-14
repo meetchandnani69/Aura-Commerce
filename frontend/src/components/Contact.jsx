@@ -99,8 +99,18 @@ const Contact = () => {
             <div className="contact-info-item">
               <MapPin size={24} />
               <div>
-                <h4>Location</h4>
-                <p>India</p>
+                <h4>Website</h4>
+                <p>
+                  <a 
+                    href="https://auracommerce.in" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="cursor-hover-link"
+                    style={{ color: 'var(--accent-purple)', textDecoration: 'none' }}
+                  >
+                    www.auracommerce.in
+                  </a>
+                </p>
               </div>
             </div>
           </div>
