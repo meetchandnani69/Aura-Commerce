@@ -1165,6 +1165,35 @@ button {
   color: var(--accent-blue);
 }
 
+/* Hide Custom Cursor on Mobile/Tablet */
+@media (max-width: 1024px) {
+  body {
+    cursor: auto !important;
+  }
+
+  .cursor-dot,
+  .cursor-outline,
+  canvas {
+    display: none !important;
+  }
+
+  /* Remove cursor: none from all elements */
+  * {
+    cursor: auto !important;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .service-card,
+  .cursor-hover-cta,
+  .cursor-hover-service,
+  .cursor-hover-link,
+  a,
+  button {
+    cursor: pointer !important;
+  }
+}
+
 /* Responsive Design */
 @media (max-width: 1024px) {
   .hero-title {
@@ -1199,12 +1228,7 @@ button {
 
 @media (max-width: 768px) {
   body {
-    cursor: auto;
-  }
-
-  .custom-cursor-dot,
-  .custom-cursor-circle {
-    display: none;
+    cursor: auto !important;
   }
 
   .nav-menu {
