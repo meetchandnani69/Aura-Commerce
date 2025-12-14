@@ -1,0 +1,140 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Mail, Phone, MapPin, Send } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const Contact = () => {
+  const contactRef = useRef(null);
+  const formRef = useRef(null);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+  });
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        formRef.current,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          scrollTrigger: {
+            trigger: contactRef.current,
+            start: 'top 70%',
+            end: 'top 40%',
+            scrub: 1,
+          },
+        }
+      );
+    }, contactRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
+    alert('Thank you! We will get back to you soon.');
+    setFormData({ name: '', email: '', phone: '', message: '' });
+  };
+
+  return (
+    <section ref={contactRef} className="contact-section" id="contact">
+      <div className="contact-container">
+        <h2 className="section-title">Get In Touch</h2>
+        <p className="section-subtitle">Let's discuss how we can help your business grow</p>
+        
+        <div className="contact-content">
+          <div className="contact-info">
+            <div className="contact-info-item">
+              <Mail size={24} />
+              <div>
+                <h4>Email</h4>
+                <p>hello@auracommerce.com</p>
+              </div>
+            </div>
+            <div className="contact-info-item">
+              <Phone size={24} />
+              <div>
+                <h4>Phone</h4>
+                <p>+1 (234) 567-8900</p>
+              </div>
+            </div>
+            <div className="contact-info-item">
+              <MapPin size={24} />
+              <div>
+                <h4>Location</h4>
+                <p>San Francisco, CA</p>
+              </div>
+            </div>
+          </div>
+
+          <form ref={formRef} className="contact-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Your Name"
+                required
+                className="form-input"
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="Your Email"
+                required
+                className="form-input"
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="Your Phone"
+                className="form-input"
+              />
+            </div>
+            <div className="form-group">
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Your Message"
+                required
+                className="form-textarea"
+                rows="5"
+              ></textarea>
+            </div>
+            <button type="submit" className="btn-primary cursor-hover-cta">
+              <Send size={20} />
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
