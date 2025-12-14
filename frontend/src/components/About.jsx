@@ -61,8 +61,10 @@ const About = () => {
         </div>
         <div ref={contentRef} className="about-content">
           <h2 className="section-title">Meet the Founder</h2>
+          <h3 className="founder-name">Meet Chandnani</h3>
+          <p className="founder-title">Founder & CEO, Aura Commerce</p>
           <p className="about-text">
-            Hi, I'm the founder of <span className="highlight">Aura Commerce</span> — a digital agency built on the belief that every business deserves a powerful online presence.
+            Hi, I'm <span className="highlight">Meet Chandnani</span>, the founder of <span className="highlight">Aura Commerce</span> — a digital agency built on the belief that every business deserves a powerful online presence.
           </p>
           <p className="about-text">
             I'm passionate about blending <span className="highlight">AI automation</span>, cutting-edge web design, and performance marketing to help businesses grow faster and smarter.
