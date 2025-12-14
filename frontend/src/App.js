@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import CustomCursor from "./components/CustomCursor";
 import Header from "./components/Header";
@@ -11,15 +12,11 @@ import CTA from "./components/CTA";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
+import AdminApp from "./AdminApp";
 
-function App() {
-  useEffect(() => {
-    // Smooth scroll behavior
-    document.documentElement.style.scrollBehavior = 'smooth';
-  }, []);
-
+const HomePage = () => {
   return (
-    <div className="App">
+    <>
       <CustomCursor />
       <Header />
       <Hero />
@@ -31,7 +28,25 @@ function App() {
       <Contact />
       <Footer />
       <FloatingWhatsApp />
-    </div>
+    </>
+  );
+};
+
+function App() {
+  useEffect(() => {
+    // Smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <div className="App">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/admin" element={<AdminApp />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 
