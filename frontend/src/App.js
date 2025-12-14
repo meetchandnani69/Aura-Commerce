@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import CustomCursor from "./components/CustomCursor";
+import CursorTrail from "./components/CursorTrail";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -17,6 +18,7 @@ import AdminApp from "./AdminApp";
 const HomePage = () => {
   return (
     <>
+      <CursorTrail />
       <CustomCursor />
       <Header />
       <Hero />
