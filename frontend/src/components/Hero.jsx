@@ -30,6 +30,19 @@ const Hero = () => {
     return () => ctx.revert();
   }, []);
 
+  const handleWhatsAppClick = () => {
+    const phoneNumber = '917202096982';
+    const whatsappUrl = `https://wa.me/${phoneNumber}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleConsultationClick = () => {
+    const element = document.getElementById('contact');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section ref={heroRef} className="hero-section" id="home">
       <div className="hero-gradient-bg"></div>
@@ -41,11 +54,11 @@ const Hero = () => {
           AI-powered websites, marketing & automation for modern businesses
         </p>
         <div ref={ctaRef} className="hero-cta">
-          <button className="btn-primary cursor-hover-cta">
+          <button className="btn-primary cursor-hover-cta" onClick={handleConsultationClick}>
             Get Free Consultation
             <ArrowRight size={20} />
           </button>
-          <button className="btn-secondary cursor-hover-cta">
+          <button className="btn-secondary cursor-hover-cta" onClick={handleWhatsAppClick}>
             <MessageCircle size={20} />
             Talk on WhatsApp
           </button>

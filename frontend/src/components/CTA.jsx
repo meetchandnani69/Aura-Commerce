@@ -31,6 +31,19 @@ const CTA = () => {
     return () => ctx.revert();
   }, []);
 
+  const handleWhatsAppClick = () => {
+    const phoneNumber = '917202096982';
+    const whatsappUrl = `https://wa.me/${phoneNumber}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleConsultationClick = () => {
+    const element = document.getElementById('contact');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section ref={ctaRef} className="cta-section">
       <div className="cta-gradient-bg"></div>
@@ -40,19 +53,17 @@ const CTA = () => {
           Ready to take your digital presence to the next level? Get in touch with us today.
         </p>
         <div className="cta-buttons">
-          <button className="btn-primary cursor-hover-cta">
+          <button className="btn-primary cursor-hover-cta" onClick={handleConsultationClick}>
             Get Free Consultation
             <ArrowRight size={20} />
           </button>
-          <a
-            href="https://wa.me/1234567890"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button 
             className="btn-secondary cursor-hover-cta whatsapp-pulse"
+            onClick={handleWhatsAppClick}
           >
             <MessageCircle size={20} />
             Talk on WhatsApp
-          </a>
+          </button>
         </div>
       </div>
     </section>

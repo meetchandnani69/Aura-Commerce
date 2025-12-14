@@ -59,25 +59,28 @@ const Contact = () => {
         
         <div className="contact-content">
           <div className="contact-info">
-            <div className="contact-info-item">
+            <a 
+              href="mailto:officeofaura@gmail.com" 
+              className="contact-info-item contact-link cursor-hover-link"
+            >
               <Mail size={24} />
               <div>
                 <h4>Email</h4>
-                <p>hello@auracommerce.com</p>
+                <p>officeofaura@gmail.com</p>
               </div>
-            </div>
+            </a>
             <div className="contact-info-item">
               <Phone size={24} />
               <div>
                 <h4>Phone</h4>
-                <p>+1 (234) 567-8900</p>
+                <p>+91 7202096982</p>
               </div>
             </div>
             <div className="contact-info-item">
               <MapPin size={24} />
               <div>
                 <h4>Location</h4>
-                <p>San Francisco, CA</p>
+                <p>India</p>
               </div>
             </div>
           </div>

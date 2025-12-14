@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [logoLoaded, setLogoLoaded] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -11,6 +12,12 @@ const Header = () => {
     };
 
     window.addEventListener('scroll', handleScroll);
+    
+    // Logo reveal animation
+    setTimeout(() => {
+      setLogoLoaded(true);
+    }, 300);
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -25,7 +32,10 @@ const Header = () => {
   return (
     <header className={`header ${isScrolled ? 'header-scrolled' : ''}`}>
       <div className="header-container">
-        <div className="logo cursor-hover-link" onClick={() => scrollToSection('home')}>
+        <div 
+          className={`logo cursor-hover-link ${logoLoaded ? 'logo-loaded' : ''}`} 
+          onClick={() => scrollToSection('home')}
+        >
           <img 
             src="https://customer-assets.emergentagent.com/job_aura-agency/artifacts/76zaf5pw_aura%20logo-03.png" 
             alt="Aura Commerce Logo" 
