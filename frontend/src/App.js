@@ -10,6 +10,7 @@ import Process from "./components/Process";
 import CTA from "./components/CTA";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
 function App() {
   useEffect(() => {
@@ -29,6 +30,7 @@ function App() {
       <CTA />
       <Contact />
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
