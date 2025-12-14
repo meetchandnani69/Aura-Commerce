@@ -1108,6 +1108,21 @@ button {
   transform: translateY(-3px);
 }
 
+.footer-website {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.footer-website a {
+  color: var(--accent-purple);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-website a:hover {
+  color: var(--accent-blue);
+}
+
 .footer-bottom {
   border-top: 1px solid var(--border-subtle);
   padding-top: 30px;
@@ -1117,6 +1132,16 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.footer-bottom a {
+  color: var(--accent-purple);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+  color: var(--accent-blue);
 }
 
 /* Responsive Design */
