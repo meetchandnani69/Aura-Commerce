@@ -95,10 +95,18 @@ const Contact = () => {
   };
 
   return (
-    <section ref={contactRef} className="contact-section" id="contact">
-      <div className="contact-container">
-        <h2 className="section-title">Get In Touch</h2>
-        <p className="section-subtitle">Let's discuss how we can help your business grow</p>
+    <>
+      <SuccessModal 
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        email={submittedData.email}
+        phone={submittedData.phone}
+      />
+      
+      <section ref={contactRef} className="contact-section" id="contact">
+        <div className="contact-container">
+          <h2 className="section-title">Get In Touch</h2>
+          <p className="section-subtitle">Let's discuss how we can help your business grow</p>
         
         <div className="contact-content">
           <div className="contact-info">
