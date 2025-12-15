@@ -29,8 +29,60 @@ async def submit_lead(lead: ContactLeadCreate):
     lead_dict = lead.dict()
     lead_obj = ContactLead(**lead_dict)
     
+    # Save to database
     await db.contact_leads.insert_one(lead_obj.dict())
+    
+    # Send WhatsApp notification to admin (Optional)
+    try:
+        send_whatsapp_notification(lead_obj)
+    except Exception as e:
+        # Don't fail the request if notification fails
+        print(f"WhatsApp notification failed: {str(e)}")
+    
     return lead_obj
+
+def send_whatsapp_notification(lead: ContactLead):
+    """
+    Send WhatsApp notification to admin when new lead is submitted
+    
+    This function prepares a WhatsApp message with lead details.
+    For actual sending, you would need to integrate with:
+    - Twilio WhatsApp API
+    - WhatsApp Business API
+    - or other WhatsApp messaging services
+    
+    For now, this logs the notification message.
+    """
+    message = f"""
+🔔 NEW LEAD ALERT - Aura Commerce
+
+👤 Name: {lead.name}
+📧 Email: {lead.email}
+📱 Phone: {lead.phone or 'Not provided'}
+💬 Message: {lead.message}
+
+⏰ Submitted: {lead.created_at.strftime('%Y-%m-%d %H:%M:%S')}
+
+🔗 View in Admin Panel: /admin
+    """
+    
+    # Log the notification (in production, send via WhatsApp API)
+    print("=" * 50)
+    print("WhatsApp Notification:")
+    print(message)
+    print("=" * 50)
+    
+    # TODO: Integrate with WhatsApp API
+    # Example with Twilio:
+    # from twilio.rest import Client
+    # client = Client(account_sid, auth_token)
+    # client.messages.create(
+    #     from_='whatsapp:+14155238886',
+    #     body=message,
+    #     to='whatsapp:+917202096982'
+    # )
+    
+    return message
 
 @router.get("/all", response_model=List[ContactLead])
 async def get_all_leads(username: str, password: str):
