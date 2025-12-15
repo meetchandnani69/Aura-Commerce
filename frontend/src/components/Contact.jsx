@@ -69,17 +69,17 @@ const Contact = () => {
       });
       
       if (response.ok) {
-        // Success message
-        alert('✅ Done! Thank you for reaching out.\n\nOur team will connect with you shortly within 24 hours.\n\nWe have received your details:\n\n📧 Email: ' + formData.email + '\n📱 Phone: ' + formData.phone + '\n\nFor urgent inquiries, feel free to WhatsApp us at +91 7202096982');
+        // Store submitted data for modal
+        setSubmittedData({ 
+          email: formData.email, 
+          phone: formData.phone 
+        });
+        
+        // Show success modal
+        setShowSuccessModal(true);
         
         // Clear form
         setFormData({ name: '', email: '', phone: '', message: '' });
-        
-        // Optional: Open WhatsApp with pre-filled message for immediate contact
-        // Uncomment the next 3 lines if you want to redirect user to WhatsApp after form submission
-        // const whatsappMessage = `Hi, I just submitted a form on Aura Commerce website. Name: ${formData.name}`;
-        // const whatsappUrl = `https://wa.me/917202096982?text=${encodeURIComponent(whatsappMessage)}`;
-        // window.open(whatsappUrl, '_blank');
         
       } else {
         alert('⚠️ Something went wrong. Please try again or contact us directly via WhatsApp.');
