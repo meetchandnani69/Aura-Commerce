@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import SuccessModal from './SuccessModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +15,8 @@ const Contact = () => {
     phone: '',
     message: '',
   });
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [submittedData, setSubmittedData] = useState({ email: '', phone: '' });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
