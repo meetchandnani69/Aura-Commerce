@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Code, Shield, Share2, MessageSquare, Target, Palette } from 'lucide-react';
+import useTextReveal from '../hooks/useTextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
