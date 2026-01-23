@@ -112,16 +112,16 @@ const CustomCursor = () => {
 
     // Event listeners
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mouseenter', handleMouseEnter, true);
-    document.addEventListener('mouseleave', handleMouseLeave, true);
+    document.addEventListener('mouseover', handleMouseEnter, { passive: true, capture: true });
+    document.addEventListener('mouseout', handleMouseLeave, { passive: true, capture: true });
 
     // Start animation loop
     requestRef.current = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseenter', handleMouseEnter, true);
-      document.removeEventListener('mouseleave', handleMouseLeave, true);
+      document.removeEventListener('mouseover', handleMouseEnter, true);
+      document.removeEventListener('mouseout', handleMouseLeave, true);
       
       if (requestRef.current) {
         cancelAnimationFrame(requestRef.current);
