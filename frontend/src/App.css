@@ -1158,6 +1158,99 @@ button {
 @media (max-width: 768px) {
   .whatsapp-form-modal {
     padding: 30px 20px;
+
+/* ===================================
+   TEXT REVEAL ANIMATION SYSTEM
+   Emergent Labs Style
+   =================================== */
+
+/* Base class for reveal animation */
+.reveal-text {
+  will-change: transform, opacity, filter;
+  position: relative;
+}
+
+/* Soft purple glow effect */
+.reveal-text::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.15) 0%,
+    rgba(139, 92, 246, 0.08) 40%,
+    transparent 70%
+  );
+  filter: blur(20px);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-text.gsap-animated::before {
+  opacity: 1;
+}
+
+/* Enhanced glow for headings */
+.reveal-text.reveal-heading {
+  text-shadow: 
+    0 0 20px rgba(139, 92, 246, 0.3),
+    0 0 40px rgba(139, 92, 246, 0.2);
+}
+
+/* Delay classes for staggered animations */
+.reveal-delay-1 {
+  /* Delay handled in JS: 0.2s */
+}
+
+.reveal-delay-2 {
+  /* Delay handled in JS: 0.4s */
+}
+
+.reveal-delay-3 {
+  /* Delay handled in JS: 0.6s */
+}
+
+.reveal-delay-4 {
+  /* Delay handled in JS: 0.8s */
+}
+
+/* Optional: Initial state (hidden) */
+.reveal-text.reveal-hidden {
+  opacity: 0;
+  transform: translateY(30px) scale(0.97);
+  filter: blur(5px);
+}
+
+/* Enhanced glow pulse animation (optional) */
+.reveal-text.reveal-pulse::before {
+  animation: revealGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes revealGlowPulse {
+  0%, 100% {
+    opacity: 0.8;
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(25px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .reveal-text::before {
+    width: 150%;
+    height: 150%;
+  }
+}
+
     max-height: 85vh;
   }
 
