@@ -68,7 +68,11 @@ const Hero = () => {
     <section ref={heroRef} className="hero-section" id="home">
       <div className="hero-gradient-bg"></div>
       <div className="hero-content">
-        <h1 ref={titleRef} className="hero-title">
+        <h1 
+          ref={titleRef} 
+          className="hero-title"
+          data-text="We Build, Automate & Scale Your Digital Presence"
+        >
           We Build, Automate & Scale Your Digital Presence
         </h1>
         <p ref={subtitleRef} className="hero-subtitle">
