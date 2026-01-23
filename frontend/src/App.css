@@ -1261,12 +1261,12 @@ button {
   z-index: 9998;
   box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: floatAnimation 3s ease-in-out infinite;
 }
 
 .floating-whatsapp:hover {
-  transform: scale(1.1) translateY(-5px);
+  transform: scale(1.1);
   box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+  animation: none;
 }
 
 .whatsapp-logo {
