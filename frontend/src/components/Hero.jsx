@@ -10,25 +10,27 @@ const Hero = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Premium Botpress-style animation for title
+      // Emergent Labs-style animation with neon glow
       gsap.fromTo(
         titleRef.current,
         { 
           opacity: 0, 
-          y: 30, 
-          scale: 0.97 
+          y: 40, 
+          scale: 0.95,
+          filter: 'blur(10px)'
         },
         { 
           opacity: 1, 
           y: 0, 
-          scale: 1.03,
-          duration: 1,
-          ease: 'power3.out',
+          scale: 1.02,
+          filter: 'blur(0px)',
+          duration: 1.2,
+          ease: 'power4.out',
           onComplete: () => {
-            // Settle to normal scale after entrance
+            // Settle to normal scale with enhanced glow
             gsap.to(titleRef.current, {
               scale: 1,
-              duration: 0.4,
+              duration: 0.5,
               ease: 'power2.inOut'
             });
           }
@@ -37,14 +39,14 @@ const Hero = () => {
       
       gsap.fromTo(
         subtitleRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.9, delay: 0.3, ease: 'power3.out' }
+        { opacity: 0, y: 20, filter: 'blur(5px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, delay: 0.4, ease: 'power3.out' }
       );
       
       gsap.fromTo(
         ctaRef.current.children,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, delay: 0.5, stagger: 0.15, ease: 'power3.out' }
+        { opacity: 0, y: 20, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.8, delay: 0.7, stagger: 0.15, ease: 'back.out(1.2)' }
       );
     }, heroRef);
 
