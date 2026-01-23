@@ -56,6 +56,11 @@ const CustomCursor = () => {
 
     // Handle hover states
     const handleMouseEnter = (e) => {
+      // Check if target exists and has the closest method
+      if (!e.target || typeof e.target.closest !== 'function') {
+        return;
+      }
+
       if (e.target.closest('.cursor-hover-cta')) {
         setCursorState({ hovering: true, type: 'cta', text: 'CLICK' });
       } else if (e.target.closest('.cursor-hover-service')) {
@@ -67,8 +72,16 @@ const CustomCursor = () => {
       }
     };
 
-    const handleMouseLeave = () => {
-      setCursorState({ hovering: false, type: 'default', text: '' });
+    const handleMouseLeave = (e) => {
+      // Check if we're leaving an interactive element
+      if (!e.target || typeof e.target.closest !== 'function') {
+        return;
+      }
+
+      const isInteractive = e.target.closest('.cursor-hover-cta, .cursor-hover-service, .cursor-hover-link, a, button');
+      if (isInteractive) {
+        setCursorState({ hovering: false, type: 'default', text: '' });
+      }
     };
 
     // Smooth animation loop with spring physics
