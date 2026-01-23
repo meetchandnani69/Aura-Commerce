@@ -358,7 +358,27 @@ button {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   position: relative;
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
+  text-shadow: 
+    0 0 30px rgba(139, 92, 246, 0.5),
+    0 0 60px rgba(139, 92, 246, 0.3),
+    0 0 90px rgba(139, 92, 246, 0.2);
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 30px rgba(139, 92, 246, 0.5),
+      0 0 60px rgba(139, 92, 246, 0.3),
+      0 0 90px rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    text-shadow: 
+      0 0 40px rgba(139, 92, 246, 0.7),
+      0 0 80px rgba(139, 92, 246, 0.5),
+      0 0 120px rgba(139, 92, 246, 0.3);
+  }
 }
 
 .hero-title::before {
@@ -371,20 +391,20 @@ button {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: blur(20px);
-  opacity: 0.6;
+  filter: blur(30px);
+  opacity: 0.8;
   z-index: -1;
-  animation: titleGlow 3s ease-in-out infinite;
+  animation: glowPulse 3s ease-in-out infinite;
 }
 
-@keyframes titleGlow {
+@keyframes glowPulse {
   0%, 100% {
-    opacity: 0.6;
-    filter: blur(20px);
+    opacity: 0.8;
+    filter: blur(30px);
   }
   50% {
-    opacity: 0.8;
-    filter: blur(25px);
+    opacity: 1;
+    filter: blur(40px);
   }
 }
 
