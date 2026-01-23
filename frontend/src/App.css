@@ -1198,6 +1198,26 @@ button {
   }
 }
 
+/* Ensure WhatsApp button stays visible on mobile */
+@media (max-width: 768px) {
+  .floating-whatsapp {
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    z-index: 99999;
+  }
+
+  .whatsapp-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .floating-whatsapp-pulse {
+    z-index: -1;
+  }
+}
+
 /* Contact Link Improvements */
 .contact-link {
   text-decoration: none;
