@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import useTextReveal from '../hooks/useTextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -8,6 +9,9 @@ const About = () => {
   const aboutRef = useRef(null);
   const imageRef = useRef(null);
   const contentRef = useRef(null);
+
+  // Initialize text reveal system
+  useTextReveal();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
