@@ -1162,6 +1162,7 @@ button {
   z-index: 1;
   position: relative;
   filter: brightness(0) invert(1);
+  pointer-events: none;
 }
 
 .floating-whatsapp-pulse {
