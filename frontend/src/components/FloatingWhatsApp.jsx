@@ -1,24 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
+import WhatsAppFormModal from './WhatsAppFormModal';
 
 const FloatingWhatsApp = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const handleWhatsAppClick = () => {
-    // WhatsApp number with country code
-    const phoneNumber = '917202096982';
-    const whatsappUrl = `https://wa.me/${phoneNumber}`;
-    
-    // Open WhatsApp in new tab
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    setIsModalOpen(true);
   };
 
   return (
-    <div className="floating-whatsapp" onClick={handleWhatsAppClick}>
-      <div className="floating-whatsapp-pulse"></div>
-      <img 
-        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
-        alt="WhatsApp" 
-        className="whatsapp-logo"
+    <>
+      <WhatsAppFormModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
       />
-    </div>
+      
+      <div className="floating-whatsapp" onClick={handleWhatsAppClick}>
+        <div className="floating-whatsapp-pulse"></div>
+        <img 
+          src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+          alt="WhatsApp" 
+          className="whatsapp-logo"
+        />
+      </div>
+    </>
   );
 };
 
