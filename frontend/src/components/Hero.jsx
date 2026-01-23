@@ -10,20 +10,41 @@ const Hero = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Premium Botpress-style animation for title
       gsap.fromTo(
         titleRef.current,
-        { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }
+        { 
+          opacity: 0, 
+          y: 30, 
+          scale: 0.97 
+        },
+        { 
+          opacity: 1, 
+          y: 0, 
+          scale: 1.03,
+          duration: 1,
+          ease: 'power3.out',
+          onComplete: () => {
+            // Settle to normal scale after entrance
+            gsap.to(titleRef.current, {
+              scale: 1,
+              duration: 0.4,
+              ease: 'power2.inOut'
+            });
+          }
+        }
       );
+      
       gsap.fromTo(
         subtitleRef.current,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 1, delay: 0.3, ease: 'power3.out' }
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.9, delay: 0.3, ease: 'power3.out' }
       );
+      
       gsap.fromTo(
         ctaRef.current.children,
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, delay: 0.6, stagger: 0.2, ease: 'power3.out' }
+        { opacity: 1, y: 0, duration: 0.8, delay: 0.5, stagger: 0.15, ease: 'power3.out' }
       );
     }, heroRef);
 
