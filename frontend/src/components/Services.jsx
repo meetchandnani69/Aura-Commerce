@@ -72,8 +72,8 @@ const Services = () => {
   return (
     <section ref={servicesRef} className="services-section" id="services">
       <div className="services-container">
-        <h2 className="section-title">Our Services</h2>
-        <p className="section-subtitle">AI-powered solutions to grow your business</p>
+        <h2 className="section-title reveal-text reveal-on-scroll reveal-heading">Our Services</h2>
+        <p className="section-subtitle reveal-text reveal-on-scroll reveal-delay-1">AI-powered solutions to grow your business</p>
         <div className="services-grid">
           {services.map((service, index) => {
             const Icon = service.icon;
