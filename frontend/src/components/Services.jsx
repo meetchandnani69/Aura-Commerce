@@ -43,6 +43,9 @@ const Services = () => {
   const servicesRef = useRef(null);
   const cardsRef = useRef([]);
 
+  // Initialize text reveal system
+  useTextReveal();
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
