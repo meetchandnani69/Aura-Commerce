@@ -358,6 +358,12 @@ button {
   justify-content: space-between;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .logo {
   cursor: pointer;
   opacity: 0;
