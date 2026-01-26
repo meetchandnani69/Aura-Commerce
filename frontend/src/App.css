@@ -42,10 +42,6 @@
 
 /* Theme Toggle Button */
 .theme-toggle {
-  position: fixed;
-  top: 90px;
-  right: 7.6923%;
-  z-index: 1000;
   background: var(--bg-card);
   border: 2px solid var(--border-subtle);
   border-radius: 50px;
@@ -53,6 +49,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 4px 12px var(--shadow-color);
+  position: relative;
 }
 
 .theme-toggle:hover {
