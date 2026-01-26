@@ -1854,10 +1854,12 @@ button {
     left: 0;
     right: 0;
     background: rgba(0, 0, 0, 0.98);
+    backdrop-filter: blur(10px);
     flex-direction: column;
     padding: 40px;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
+    z-index: 999;
   }
 
   .nav-menu-open {
@@ -1866,6 +1868,10 @@ button {
 
   .mobile-menu-toggle {
     display: block;
+  }
+  
+  .header-right {
+    gap: 15px;
   }
 
   .hero-section {
