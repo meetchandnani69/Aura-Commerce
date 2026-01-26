@@ -67,8 +67,8 @@ const WhyChooseUs = () => {
   return (
     <section ref={sectionRef} className="why-section">
       <div className="why-container">
-        <h2 className="section-title">Why Choose Aura Commerce</h2>
-        <p className="section-subtitle">Your trusted partner for digital success</p>
+        <h2 className="section-title reveal-text reveal-on-scroll reveal-heading">Why Choose Aura Commerce</h2>
+        <p className="section-subtitle reveal-text reveal-on-scroll reveal-delay-1">Your trusted partner for digital success</p>
         <div className="why-grid">
           {reasons.map((reason, index) => {
             const Icon = reason.icon;
