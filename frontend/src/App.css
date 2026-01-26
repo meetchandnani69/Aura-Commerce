@@ -378,6 +378,20 @@ button {
   gap: 20px;
 }
 
+.nav-menu {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
 .logo {
   cursor: pointer;
   opacity: 0;
