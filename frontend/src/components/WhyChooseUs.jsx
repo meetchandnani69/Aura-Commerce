@@ -38,6 +38,9 @@ const WhyChooseUs = () => {
   const sectionRef = useRef(null);
   const itemsRef = useRef([]);
 
+  // Initialize text reveal
+  useTextReveal();
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
