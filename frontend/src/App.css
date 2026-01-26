@@ -1,20 +1,39 @@
 /* ===================================
-   THEME SYSTEM - LIGHT & DARK MODE
+   INDIAN AESTHETIC DESIGN SYSTEM
    =================================== */
 
 :root {
+  /* Indian Color Palette - Navy + Gold */
+  --navy-primary: #0A1F44;
+  --navy-secondary: #1B3A6B;
+  --navy-dark: #061329;
+  --gold-primary: #D4AF37;
+  --gold-light: #F4E4C1;
+  --gold-dark: #B8941F;
+  
+  /* Neutral Colors */
+  --white: #FFFFFF;
+  --off-white: #F8F9FA;
+  --light-gray: #E8EAED;
+  --medium-gray: #9AA0A6;
+  --dark-gray: #3C4043;
+  
+  /* Semantic Colors */
+  --success: #34A853;
+  --warning: #FBBC04;
+  --error: #EA4335;
+  
   /* Dark Theme (Default) */
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0f;
-  --bg-card: #121218;
+  --bg-primary: #0A1F44;
+  --bg-secondary: #061329;
+  --bg-card: #1B3A6B;
   --text-primary: #FFFFFF;
   --text-secondary: rgba(255, 255, 255, 0.85);
-  --text-muted: #888888;
-  --accent-purple: #8B5CF6;
-  --accent-blue: #3B82F6;
-  --accent-gradient: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --shadow-color: rgba(0, 0, 0, 0.5);
+  --text-muted: #9AA0A6;
+  --accent-primary: #D4AF37;
+  --accent-secondary: #F4E4C1;
+  --border-subtle: rgba(212, 175, 55, 0.2);
+  --shadow-color: rgba(0, 0, 0, 0.3);
 }
 
 /* Light Theme */
@@ -22,14 +41,39 @@
   --bg-primary: #FFFFFF;
   --bg-secondary: #F8F9FA;
   --bg-card: #FFFFFF;
-  --text-primary: #1A1A1A;
-  --text-secondary: rgba(0, 0, 0, 0.85);
-  --text-muted: #666666;
-  --accent-purple: #7C3AED;
-  --accent-blue: #2563EB;
-  --accent-gradient: linear-gradient(135deg, #7C3AED 0%, #2563EB 100%);
-  --border-subtle: rgba(0, 0, 0, 0.1);
-  --shadow-color: rgba(0, 0, 0, 0.1);
+  --text-primary: #0A1F44;
+  --text-secondary: #1B3A6B;
+  --text-muted: #5F6368;
+  --accent-primary: #D4AF37;
+  --accent-secondary: #B8941F;
+  --border-subtle: rgba(10, 31, 68, 0.1);
+  --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Indian Pattern Overlay */
+.indian-pattern-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4AF37' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M30 30c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm-20 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z'/%3E%3Cpath d='M30 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10S10 15.523 10 10zM30 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zM10 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Mandala Decoration (Subtle) */
+.mandala-accent {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Ccircle cx='100' cy='100' r='70' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='100' r='50' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3Cpath d='M100,10 L105,45 L100,50 L95,45 Z M100,190 L105,155 L100,150 L95,155 Z M10,100 L45,105 L50,100 L45,95 Z M190,100 L155,105 L150,100 L155,95 Z' fill='%23D4AF37' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Smooth Theme Transition Animation */
