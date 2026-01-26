@@ -81,8 +81,8 @@ const Process = () => {
   return (
     <section ref={processRef} className="process-section">
       <div className="process-container">
-        <h2 className="section-title">Our Process</h2>
-        <p className="section-subtitle">A proven approach to digital success</p>
+        <h2 className="section-title reveal-text reveal-on-scroll reveal-heading">Our Process</h2>
+        <p className="section-subtitle reveal-text reveal-on-scroll reveal-delay-1">A proven approach to digital success</p>
         <div className="process-steps">
           <div ref={lineRef} className="process-line"></div>
           {steps.map((step, index) => {
