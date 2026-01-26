@@ -38,6 +38,9 @@ const Process = () => {
   const stepsRef = useRef([]);
   const lineRef = useRef(null);
 
+  // Initialize text reveal
+  useTextReveal();
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
