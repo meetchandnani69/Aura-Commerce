@@ -44,19 +44,23 @@ const Header = () => {
           />
         </div>
 
-        <nav className={`nav-menu ${isMobileMenuOpen ? 'nav-menu-open' : ''}`}>
-          <a onClick={() => scrollToSection('home')} className="nav-link cursor-hover-link">Home</a>
-          <a onClick={() => scrollToSection('about')} className="nav-link cursor-hover-link">About</a>
-          <a onClick={() => scrollToSection('services')} className="nav-link cursor-hover-link">Services</a>
-          <a onClick={() => scrollToSection('contact')} className="nav-link cursor-hover-link">Contact</a>
-        </nav>
+        <div className="header-right">
+          <nav className={`nav-menu ${isMobileMenuOpen ? 'nav-menu-open' : ''}`}>
+            <a onClick={() => scrollToSection('home')} className="nav-link cursor-hover-link">Home</a>
+            <a onClick={() => scrollToSection('about')} className="nav-link cursor-hover-link">About</a>
+            <a onClick={() => scrollToSection('services')} className="nav-link cursor-hover-link">Services</a>
+            <a onClick={() => scrollToSection('contact')} className="nav-link cursor-hover-link">Contact</a>
+          </nav>
 
-        <button
-          className="mobile-menu-toggle"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          <ThemeToggle />
+
+          <button
+            className="mobile-menu-toggle"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
     </header>
   );
